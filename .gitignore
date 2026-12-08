@@ -1,0 +1,11 @@
+target/
+/dist/
+The Scribe.exe
+*.exe
+*.stage
+*.tomb
+*.tscr
+*.pdb
+.DS_Store
+Thumbs.db
+forge.ps1

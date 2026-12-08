@@ -10,6 +10,8 @@
   <img src="https://img.shields.io/badge/STATUS-RELEASE-030508?style=flat-square&labelColor=0a101a&color=7bd659" alt="Status">
 </p>
 
+<p align="center"><b>Author:</b> E. Martin (<a href="https://enmeicorp.pages.dev/">ENMEI [ CORP ]</a> | <a href="https://orcid.org/0009-0001-6712-314X">ORCID</a>) &middot; <b>License:</b> <a href="LICENSE">MIT</a> &amp; <a href="THIRD_PARTY_LICENSES.md">Embedded Fonts</a></p>
+
 ---
 
 ## // MANIFESTO: Writing Without Surrender
@@ -24,13 +26,14 @@ It unifies calibrated A4 desktop typography, bidirectional archival codecs, and 
 
 * **Zero-Dependency Silicon Rasterizer:** 32-bit & 64-bit Dual-Pixel SWAR alpha compositing, L1-resident `const` Velvet-Gamma LUTs with dark-ink stem darkening, pre-scaled plate mip caching, and `0.0%` idle CPU event-driven pacing.
 * **5-Target Air-Gapped Pentarchy:** Static `+crt-static` builds for Windows (`x64`, `ARM64`) and Linux `musl` (`x64`, `ARM64`, `RISC-V 64`) over direct Win32 GDI / pure-Rust X11 wire protocol (`x11rb`).
+* **Procedural 4-Tier Isometric Icon (`build.rs`):** Zero build-dependencies; compile-time 4x4 SSAA ochre pyramid exported to multi-resolution Win32 `.res` (16-256 px) and 64x64 X11 `_NET_WM_ICON`.
 * **26-Font Embedded Foundry:** *Spectral*, *Vollkorn*, *EB Garamond*, *Cardo*, *Courier Prime*, *JetBrains Mono*, *Inter*, and *NewCM Math* compiled directly into the binary, with synthetic bold/oblique fallbacks.
 
 ### 📐 METROLOGY, CODECS & HYBRID PDF/A-3b
 
 * **Calibrated A4 Scriptorium:** Millimetric rulers, drag-and-snap cyan guides, movable 3mm–65mm margin verniers, up to 16 tabs, coalescing Undo/Redo, 48 kHz procedural brown-noise focus audio (Windows), and live `EN / FR / ES / RU` UI.
 * **Illumination Plates:** PNG/JPEG ingestion (≤ 5 MiB, ≤ 4096px) with alpha click-through, 8-handle 3mm-bleed transform rig, and corridor text wrapping.
-* **7 Bidirectional Document Formats:** Native lossless `.tscr`, `.docx`, `.odt`, `.tex` (auto-routing math & Greek to *NewCM Math*), `.md`, `.txt`, and **Hybrid ISO 19005-3 PDF/A-3b** (vector A4 + embedded `/Type0` fonts + `/AF codex.tscr` Guard-Tail for 100% lossless re-opening in `< 1 ms`, rejecting foreign PDFs with zero parser bloat).
+* **7 Bidirectional Document Formats:** Native lossless `.tscr`, `.docx`, `.odt`, `.tex` (dual-engine `iftex` export, preamble/geometry, academic tables/bibliography, diacritics, and sidecar PNG figures), `.md`, `.txt`, and **Hybrid ISO 19005-3 PDF/A-3b** (vector A4 + embedded `/Type0` fonts + `/AF codex.tscr` Guard-Tail for 100% lossless re-opening in `< 1 ms`, rejecting foreign PDFs with zero parser bloat).
 
 ### 🛡️ CITADEL: IN-EXECUTABLE 8 GiB VAULT
 
@@ -43,6 +46,18 @@ It unifies calibrated A4 desktop typography, bidirectional archival codecs, and 
 
 ---
 
+### BUILDING FROM SOURCE & TESTS
+
+```powershell
+$env:RUSTFLAGS = "-C target-feature=+crt-static -D warnings"
+cargo check --all-targets
+cargo test
+cargo test --test codec_suite tectonic_compile_exported_tex -- --ignored
+cargo run --release --bin test_vault
+cargo build --release --bin the_scribe
+```
+
+---
 ### 💾 VERIFICATION (`SHA256SUMS.txt`)
 
 Verify any downloaded monolith against the attached `SHA256SUMS.txt`:

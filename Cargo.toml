@@ -1,0 +1,53 @@
+[package]
+name = "the_scribe"
+version = "0.1.0"
+edition = "2024"
+authors = ["E. Martin <enmeicorp@proton.me>"]
+description = "Autonomous pure-Rust document engine and encrypted 8 GiB Reed-Solomon vault scriptorium"
+license = "MIT"
+repository = "https://github.com/ENMEICORP/The-Scribe"
+homepage = "https://enmeicorp.pages.dev/"
+readme = "README.md"
+default-run = "the_scribe"
+
+[[bin]]
+name = "the_scribe"
+path = "src/main.rs"
+
+[[bin]]
+name = "test_vault"
+path = "src/bin/test_vault.rs"
+
+[dependencies]
+# Cryptographic & Forward Error Correction Armor
+argon2 = "0.6.0"
+chacha20poly1305 = "0.11.0"
+reedsolomon = "0.2.0"
+miniz_oxide = "0.9.1"
+
+# Pure CPU Vector Font & Image Pipelines (PNG & JPEG only)
+fontdue = "0.9"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+
+# Sovereign Embedded Vault Catalog (Static SQLite)
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# Windows Native Subsystem (Direct GDI Blitting + Audio WASAPI)
+[target.'cfg(windows)'.dependencies]
+rodio = { version = "0.19", default-features = false, features = ["vorbis"] }
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_LibraryLoader",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+] }
+
+# Linux Pure-Rust Display Driver (Direct X11 wire protocol over UNIX socket)
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb = { version = "0.13", default-features = false }
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = "symbols"
